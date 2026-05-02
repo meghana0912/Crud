@@ -1,0 +1,16 @@
+{% extends "items/base.html" %}
+
+{% block title %}Confirm Delete{% endblock %}
+
+{% block content %}
+    <h1>Delete Item</h1>
+    <p>Are you sure you want to delete the item "<strong>{{ object.name }}</strong>"?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+            <a href="{% url 'item_detail' object.pk %}" class="btn" style="background-color: #95a5a6;">Cancel</a>
+        </div>
+    </form>
+{% endblock %}
